@@ -1,14 +1,24 @@
-import { StatusBar, Text, useColorScheme } from 'react-native';
+import React, { useMemo } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { I18nProvider } from './src/i18n';
+import { NavigationProvider, RootNavigator } from './src/navigation';
+import { initializeAppConfig } from './src/services';
+import { ThemeProvider } from './src/styles';
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+export function App() {
+  useMemo(() => initializeAppConfig(), []);
 
   return (
     <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <Text>Hello</Text>
+      <ThemeProvider>
+        <I18nProvider>
+          <NavigationProvider>
+            <RootNavigator />
+          </NavigationProvider>
+        </I18nProvider>
+      </ThemeProvider>
     </SafeAreaProvider>
   );
 }
+
 export default App;
